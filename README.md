@@ -1,4 +1,4 @@
-# payload-related-items
+# payload-plugin-related-items
 
 A [Payload CMS](https://payloadcms.com) plugin that surfaces **related
 content** using classical, transparent similarity algorithms — no external
@@ -126,6 +126,62 @@ That's it. Each configured collection now exposes:
 - `getRelated({ payload, collection, id })` in server code.
 - `useRelatedItems({ collection, id })` in client components (from
   `payload-plugin-related-items`).
+
+## Frontend: server component example
+
+For Next.js App Router (or any RSC setup), call `getRelated()` in a server
+component and wrap it in `<Suspense>` so the page shell can stream while
+related items resolve.
+
+```tsx
+// components/RelatedItemsWidgetBlock.tsx
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { getRelated } from 'payload-plugin-related-items'
+
+export default async function RelatedItemsWidgetBlock({
+  docId,
+  collection,
+  headline = 'Polecamy',
+  limit = 4,
+}: {
+  docId: string | number
+  collection: string
+  headline?: string
+  limit?: number
+}) {
+  const payload = await getPayload({ config })
+  const items = await getRelated({ payload, collection, id: docId, limit, populate: 1 })
+
+  if (!items.length) return null
+
+  return (
+    <section>
+      <h2>{headline}</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={`${item.collection}:${item.id}`}>
+            <a href={`/${item.collection}/${item.doc?.slug ?? item.id}`}>
+              {item.doc?.title ?? item.id}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+```
+
+```tsx
+<Suspense fallback={<div className="h-64 animate-pulse bg-gray-100 rounded-lg" />}>
+  <RelatedItemsWidgetBlock docId={article.id} collection="articles" limit={4} />
+</Suspense>
+```
+
+For client-side fetching (tabs, infinite scroll, scorer toggles), use
+[`useRelatedItems`](./docs/api.md#headless-react-hook) instead. See
+[API → Populating original docs](./docs/api.md#populating-original-docs) for
+`populate` / `depth` options.
 
 ## Documentation
 
