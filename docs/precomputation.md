@@ -10,9 +10,9 @@ guaranteed-cheap read path, turn on **precomputation**.
 payloadRelatedItems({
   precompute: {
     enabled: true,
-    collectionSlug: 'related-items-index',     // sidecar collection
-    topK: 20,                                  // items stored per source doc
-    incremental: true,                         // afterChange/afterDelete on source
+    collectionSlug: 'related-items-index', // sidecar collection
+    topK: 20, // items stored per source doc
+    incremental: true, // afterChange/afterDelete on source
   },
   // ...rest
 })
@@ -34,7 +34,7 @@ payloadRelatedItems({
 For an offline rebuild — e.g. after changing scorers, or in a scheduled job:
 
 ```ts
-import { rebuildRelatedIndex } from 'payload-related-items'
+import { rebuildRelatedIndex } from 'payload-plugin-related-items'
 
 await rebuildRelatedIndex({ payload })
 ```

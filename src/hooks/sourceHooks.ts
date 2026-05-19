@@ -29,11 +29,17 @@ export function attachSourceHooks(collection: CollectionConfig, config: Sanitize
         try {
           const runtime = getRuntime(req.payload)
           runtime.cache?.clear()
-          if (!config.precompute.enabled || !config.precompute.incremental) {return}
+          if (!config.precompute.enabled || !config.precompute.incremental) {
+            return
+          }
 
           const relationship = readSourceRelationship(doc, config.source.relationshipField)
-          if (!relationship) {return}
-          if (!(relationship.collection in config.collections)) {return}
+          if (!relationship) {
+            return
+          }
+          if (!(relationship.collection in config.collections)) {
+            return
+          }
 
           await precomputeFor({
             id: relationship.docId,
@@ -44,7 +50,7 @@ export function attachSourceHooks(collection: CollectionConfig, config: Sanitize
           })
         } catch (err) {
           req.payload.logger.error?.(
-            `[payload-related-items] afterChange sync failed: ${String(err)}`,
+            `[payload-plugin-related-items] afterChange sync failed: ${String(err)}`,
           )
         }
       },
@@ -55,11 +61,17 @@ export function attachSourceHooks(collection: CollectionConfig, config: Sanitize
         try {
           const runtime = getRuntime(req.payload)
           runtime.cache?.clear()
-          if (!config.precompute.enabled) {return}
+          if (!config.precompute.enabled) {
+            return
+          }
 
           const relationship = readSourceRelationship(doc, config.source.relationshipField)
-          if (!relationship) {return}
-          if (!(relationship.collection in config.collections)) {return}
+          if (!relationship) {
+            return
+          }
+          if (!(relationship.collection in config.collections)) {
+            return
+          }
 
           await deletePrecomputedFor({
             id: relationship.docId,
@@ -70,7 +82,7 @@ export function attachSourceHooks(collection: CollectionConfig, config: Sanitize
           })
         } catch (err) {
           req.payload.logger.error?.(
-            `[payload-related-items] afterDelete sync failed: ${String(err)}`,
+            `[payload-plugin-related-items] afterDelete sync failed: ${String(err)}`,
           )
         }
       },

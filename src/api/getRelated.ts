@@ -17,17 +17,16 @@ import { readPrecomputed } from '../sidecar/readPrecomputed.js'
  * The function always resolves with a valid array — an empty result simply means
  * no candidates cleared the configured minimum score threshold.
  */
-export async function getRelated<
-  TSource = Record<string, unknown>,
-  TDoc = Record<string, unknown>,
->(options: GetRelatedOptions): Promise<RelatedItem<TSource, TDoc>[]> {
+export async function getRelated<TSource = Record<string, unknown>, TDoc = Record<string, unknown>>(
+  options: GetRelatedOptions,
+): Promise<RelatedItem<TSource, TDoc>[]> {
   const runtime = getRuntime(options.payload)
   const { config } = runtime
 
   const collectionConfig = config.collections[options.collection]
   if (!collectionConfig) {
     throw new Error(
-      `[payload-related-items] Collection "${options.collection}" is not configured. ` +
+      `[payload-plugin-related-items] Collection "${options.collection}" is not configured. ` +
         `Add it to the plugin's "collections" option.`,
     )
   }
@@ -55,7 +54,9 @@ export async function getRelated<
       req: options.req,
     })
     if (precomputed) {
-      if (!options.skipCache && runtime.cache) {runtime.cache.set(cacheKey, precomputed)}
+      if (!options.skipCache && runtime.cache) {
+        runtime.cache.set(cacheKey, precomputed)
+      }
       const populated = populateOpt
         ? await populateDocs(precomputed, populateOpt, options.payload, options.req)
         : precomputed
@@ -81,24 +82,28 @@ export async function getRelated<
 
   if (!results) {
     options.payload.logger.warn?.(
-      `[payload-related-items] No source row found for ${options.collection}/${options.id}. ` +
+      `[payload-plugin-related-items] No source row found for ${options.collection}/${options.id}. ` +
         `Save the document once to trigger search-plugin sync.`,
     )
     return []
   }
 
-  if (!options.skipCache && runtime.cache) {runtime.cache.set(cacheKey, results)}
+  if (!options.skipCache && runtime.cache) {
+    runtime.cache.set(cacheKey, results)
+  }
   const finalResults = populateOpt
     ? await populateDocs(results, populateOpt, options.payload, options.req)
     : results
   return finalResults as RelatedItem<TSource, TDoc>[]
 }
 
-function normalizePopulate(
-  populate: GetRelatedOptions['populate'],
-): { depth: number } | null {
-  if (!populate) {return null}
-  if (populate === true) {return { depth: 0 }}
+function normalizePopulate(populate: GetRelatedOptions['populate']): { depth: number } | null {
+  if (!populate) {
+    return null
+  }
+  if (populate === true) {
+    return { depth: 0 }
+  }
   return { depth: populate.depth ?? 0 }
 }
 
@@ -113,7 +118,9 @@ async function populateDocs<TSource>(
   payload: Payload,
   req?: PayloadRequest,
 ): Promise<RelatedItem<TSource>[]> {
-  if (items.length === 0) {return items}
+  if (items.length === 0) {
+    return items
+  }
 
   const byCollection = new Map<string, Array<number | string>>()
   for (const it of items) {
@@ -140,7 +147,7 @@ async function populateDocs<TSource>(
         }
       } catch (err) {
         payload.logger.warn?.(
-          `[payload-related-items] Failed to populate docs for "${collection}": ${String(err)}`,
+          `[payload-plugin-related-items] Failed to populate docs for "${collection}": ${String(err)}`,
         )
       }
     }),

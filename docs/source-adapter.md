@@ -34,7 +34,7 @@ If you don't use `@payloadcms/plugin-search`, you can plug in any source by
 providing a `SourceAdapter`:
 
 ```ts
-import type { SourceAdapter } from 'payload-related-items'
+import type { SourceAdapter } from 'payload-plugin-related-items'
 
 const mySource: SourceAdapter = {
   async findOne({ payload, collection, id, req }) {
@@ -55,12 +55,12 @@ A `SourceRow` is the minimal shape the scorers consume:
 
 ```ts
 interface SourceRow {
-  collection: string                              // originating collection slug
-  docId: string                                   // originating document id (stringified)
-  keywordsByField: Record<string, string[]>       // per-field keyword arrays
-  raw: Record<string, unknown>                    // full row, surfaced as `result.source`
-  recencyDate?: string | Date | null              // for recency decay
-  sourceId: number | string                       // source-collection row id (NOT the originating doc id)
+  collection: string // originating collection slug
+  docId: string // originating document id (stringified)
+  keywordsByField: Record<string, string[]> // per-field keyword arrays
+  raw: Record<string, unknown> // full row, surfaced as `result.source`
+  recencyDate?: string | Date | null // for recency decay
+  sourceId: number | string // source-collection row id (NOT the originating doc id)
 }
 ```
 

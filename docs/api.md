@@ -6,7 +6,7 @@ and the headless React hook.
 ## `getRelated()` — server / Node
 
 ```ts
-import { getRelated } from 'payload-related-items'
+import { getRelated } from 'payload-plugin-related-items'
 
 const results = await getRelated({
   payload,

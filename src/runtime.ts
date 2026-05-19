@@ -22,8 +22,8 @@ export interface Runtime {
 // instances (common under Next.js / Turbopack when a workspace package is
 // imported from multiple bundles). We attach the runtime directly to the
 // payload instance so any module copy can retrieve it.
-const RUNTIME_KEY = Symbol.for('payload-related-items.runtime')
-const CUSTOM_CONFIG_KEY = 'payload-related-items'
+const RUNTIME_KEY = Symbol.for('payload-plugin-related-items.runtime')
+const CUSTOM_CONFIG_KEY = 'payload-plugin-related-items'
 
 type PayloadWithRuntime = { [RUNTIME_KEY]?: Runtime } & Payload
 
@@ -80,7 +80,7 @@ export function getRuntime(payload: Payload): Runtime {
   const sanitized = getAttachedSanitizedConfig(payload.config)
   if (!sanitized) {
     throw new Error(
-      '[payload-related-items] Runtime not initialized. Did you add payloadRelatedItems() to your Payload config?',
+      '[payload-plugin-related-items] Runtime not initialized. Did you add payloadRelatedItems() to your Payload config?',
     )
   }
 

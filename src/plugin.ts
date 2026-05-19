@@ -11,7 +11,7 @@ import { attachSanitizedConfig, createRuntime, registerRuntime } from './runtime
 import { buildSidecarCollection } from './sidecar/collection.js'
 
 /**
- * The payload-related-items plugin.
+ * The payload-plugin-related-items plugin.
  *
  * Adds related-items querying, an admin sidebar field, a REST endpoint,
  * optional precomputed top-K storage, and cache management on top of data
@@ -19,7 +19,7 @@ import { buildSidecarCollection } from './sidecar/collection.js'
  *
  * Usage:
  * ```ts
- * import { payloadRelatedItems } from 'payload-related-items'
+ * import { payloadRelatedItems } from 'payload-plugin-related-items'
  *
  * buildConfig({
  *   plugins: [
@@ -153,7 +153,7 @@ export const payloadRelatedItems =
       registerRuntime(payload, createRuntime(sanitized))
 
       payload.logger.info?.(
-        `[payload-related-items] Initialized (collections: ${Object.keys(sanitized.collections).join(', ') || '<none>'}, ` +
+        `[payload-plugin-related-items] Initialized (collections: ${Object.keys(sanitized.collections).join(', ') || '<none>'}, ` +
           `source: ${sanitized.source.collection}, precompute: ${sanitized.precompute.enabled ? 'on' : 'off'}).`,
       )
     }

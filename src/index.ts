@@ -44,6 +44,6 @@ export type {
 
 declare module 'payload' {
   interface RegisteredPlugins {
-    'payload-related-items': PayloadRelatedItemsConfig
+    'payload-plugin-related-items': PayloadRelatedItemsConfig
   }
 }

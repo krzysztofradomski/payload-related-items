@@ -26,7 +26,7 @@ export function buildSidecarCollection(config: SanitizedConfig): CollectionConfi
     admin: {
       defaultColumns: ['sourceCollection', 'sourceId', 'computedAt'],
       description:
-        'Precomputed top-K related items per document. Managed automatically by payload-related-items.',
+        'Precomputed top-K related items per document. Managed automatically by payload-plugin-related-items.',
       group: 'System',
       hidden: ({ user }) => !user,
       useAsTitle: 'sourceId',

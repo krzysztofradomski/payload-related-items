@@ -56,7 +56,7 @@ beforeAll(async () => {
   })
 }, 60_000)
 
-describe('payload-related-items', () => {
+describe('payload-plugin-related-items', () => {
   test('registers the REST endpoint', async () => {
     const { docs } = await payload.find({
       collection: 'articles',

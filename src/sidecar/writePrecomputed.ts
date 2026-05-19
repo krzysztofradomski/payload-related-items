@@ -24,7 +24,9 @@ export async function precomputeFor(args: {
   const { id, collection, config, payload, req } = args
   const runtime = getRuntime(payload)
   const collectionConfig = config.collections[collection]
-  if (!collectionConfig) {return null}
+  if (!collectionConfig) {
+    return null
+  }
 
   const items = await resolveRelated({
     id,
@@ -37,7 +39,9 @@ export async function precomputeFor(args: {
     rows: args.rows,
     source: runtime.source,
   })
-  if (!items) {return null}
+  if (!items) {
+    return null
+  }
 
   await upsertSidecar({
     id: String(id),
@@ -68,10 +72,7 @@ export async function deletePrecomputedFor(args: {
     overrideAccess: true,
     req,
     where: {
-      and: [
-        { sourceCollection: { equals: collection } },
-        { sourceId: { equals: String(id) } },
-      ],
+      and: [{ sourceCollection: { equals: collection } }, { sourceId: { equals: String(id) } }],
     },
   })
 }
@@ -93,10 +94,7 @@ async function upsertSidecar(args: {
     overrideAccess: true,
     req,
     where: {
-      and: [
-        { sourceCollection: { equals: collection } },
-        { sourceId: { equals: id } },
-      ],
+      and: [{ sourceCollection: { equals: collection } }, { sourceId: { equals: id } }],
     },
   })
 
@@ -142,7 +140,7 @@ export async function rebuildRelatedIndex(args: {
 
   if (!config.precompute.enabled) {
     throw new Error(
-      '[payload-related-items] rebuildRelatedIndex() called but precompute is disabled.',
+      '[payload-plugin-related-items] rebuildRelatedIndex() called but precompute is disabled.',
     )
   }
 
@@ -165,7 +163,7 @@ export async function rebuildRelatedIndex(args: {
       })
     } catch (err) {
       payload.logger.error?.(
-        `[payload-related-items] Rebuild failed for ${row.collection}/${row.docId}: ${String(err)}`,
+        `[payload-plugin-related-items] Rebuild failed for ${row.collection}/${row.docId}: ${String(err)}`,
       )
     }
     processed++

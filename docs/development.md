@@ -97,7 +97,7 @@ npm publish --access public
 ## Plugin API surface
 
 The public entrypoint (`src/plugin.ts`) uses Payload's `definePlugin` helper
-with explicit `slug` (`payload-related-items`) and `order` metadata.
+with explicit `slug` (`payload-plugin-related-items`) and `order` metadata.
 This keeps the consumer API unchanged (`payloadRelatedItems({ ... })`) while
 aligning with the recommended API shape for published Payload plugins.
 
@@ -106,7 +106,7 @@ The package also declares:
 ```ts
 declare module 'payload' {
   interface RegisteredPlugins {
-    'payload-related-items': PayloadRelatedItemsConfig
+    'payload-plugin-related-items': PayloadRelatedItemsConfig
   }
 }
 ```

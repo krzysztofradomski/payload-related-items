@@ -14,7 +14,7 @@ export const scorers: Record<ScorerName, ScorerFn> = {
 export function getScorer(name: ScorerName): ScorerFn {
   const fn = scorers[name]
   if (!fn) {
-    throw new Error(`[payload-related-items] Unknown scorer: "${String(name)}"`)
+    throw new Error(`[payload-plugin-related-items] Unknown scorer: "${String(name)}"`)
   }
   return fn
 }

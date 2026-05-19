@@ -39,18 +39,20 @@ export function sanitizeConfig(raw: PayloadRelatedItemsConfig): SanitizedConfig 
 
   const collections: Record<string, SanitizedCollectionConfig> = {}
   for (const [slug, value] of Object.entries(raw.collections ?? {})) {
-    if (!value) {continue}
+    if (!value) {
+      continue
+    }
     const cfg = value === true ? {} : value
     const fields = (cfg.fields ?? [{ name: source.defaultKeywordsField, weight: 1 }]).map(
       (field) => {
         if (!field.name) {
           throw new Error(
-            `[payload-related-items] Field on collection "${slug}" is missing a "name".`,
+            `[payload-plugin-related-items] Field on collection "${slug}" is missing a "name".`,
           )
         }
         if (field.weight != null && field.weight < 0) {
           throw new Error(
-            `[payload-related-items] Field "${field.name}" on collection "${slug}" has a negative weight.`,
+            `[payload-plugin-related-items] Field "${field.name}" on collection "${slug}" has a negative weight.`,
           )
         }
         return {
@@ -63,7 +65,7 @@ export function sanitizeConfig(raw: PayloadRelatedItemsConfig): SanitizedConfig 
 
     if (fields.length === 0) {
       throw new Error(
-        `[payload-related-items] Collection "${slug}" must have at least one field configured.`,
+        `[payload-plugin-related-items] Collection "${slug}" must have at least one field configured.`,
       )
     }
 

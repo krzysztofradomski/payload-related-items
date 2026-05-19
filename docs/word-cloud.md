@@ -19,7 +19,7 @@ Useful for:
   a non-empty keyword/embedding field. That way **All collections** is not
   filled with the oldest, pre-migration `search` rows that never received
   keywords — a common reason an unfiltered run previously showed
-  *N docs scanned* but *0 terms*.
+  _N docs scanned_ but _0 terms_.
 - **Filter dropdown** lists **every** collection registered in the Payload
   project (read from the admin config), not only the collections listed under
   `payloadRelatedItems({ collections: { ... } })`.
@@ -27,7 +27,7 @@ Useful for:
   the initial admin list-view bundle only ships a button and a few hundred
   bytes of control UI.
 - **Short-lived cache.** The endpoint caches each `(filter, limit, minLength,
-  sampleSize, stopWords)` tuple for `ttlSeconds` inside the Node process.
+sampleSize, stopWords)` tuple for `ttlSeconds` inside the Node process.
   Subsequent clicks within the TTL return instantly.
 - **Filterable.** Dropdown lets the editor restrict to one originating
   collection (e.g. only keywords attached to `posts`). An optional
@@ -39,11 +39,11 @@ Useful for:
 payloadRelatedItems({
   wordCloud: {
     enabled: true,
-    endpointPath: '/word-cloud',   // GET /api/related/word-cloud
-    limit: 100,                    // top-N terms returned
-    minLength: 3,                  // drop tokens shorter than this
-    sampleSize: 2000,              // max source rows scanned per call
-    ttlSeconds: 60,                // per-process result cache TTL
+    endpointPath: '/word-cloud', // GET /api/related/word-cloud
+    limit: 100, // top-N terms returned
+    minLength: 3, // drop tokens shorter than this
+    sampleSize: 2000, // max source rows scanned per call
+    ttlSeconds: 60, // per-process result cache TTL
   },
 })
 ```
@@ -68,13 +68,13 @@ Response:
 {
   "terms": [
     { "term": "keyword", "frequency": 42, "df": 18 },
-    { "term": "search", "frequency": 31, "df": 14 }
+    { "term": "search", "frequency": 31, "df": 14 },
   ],
   "totalDocs": 1200,
   "field": "keywords",
   "filterCollection": null,
   "elapsedMs": 87,
-  "cached": false
+  "cached": false,
 }
 ```
 
@@ -89,7 +89,7 @@ You can call the aggregator directly — for example in a cron job that dumps
 a snapshot to disk, or in a custom admin view:
 
 ```ts
-import { aggregateWordCloud } from 'payload-related-items'
+import { aggregateWordCloud } from 'payload-plugin-related-items'
 
 const cloud = await aggregateWordCloud({
   payload,

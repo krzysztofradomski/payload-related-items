@@ -65,7 +65,7 @@ handles keyword extraction and gives you one shared index to query.
 // payload.config.ts
 import { buildConfig } from 'payload'
 import { searchPlugin } from '@payloadcms/plugin-search'
-import { extractKeywords, payloadRelatedItems } from 'payload-related-items'
+import { extractKeywords, payloadRelatedItems } from 'payload-plugin-related-items'
 
 export default buildConfig({
   collections: [
@@ -116,7 +116,7 @@ plugins: [
 ```
 
 For type-aware plugin registration, the package also augments
-`payload`'s `RegisteredPlugins` map for `'payload-related-items'`, so users get
+`payload`'s `RegisteredPlugins` map for `'payload-rplugin-elated-items'`, so users get
 typed plugin options when importing the package in TypeScript projects.
 
 That's it. Each configured collection now exposes:
